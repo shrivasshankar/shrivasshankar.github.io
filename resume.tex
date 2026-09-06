@@ -1,0 +1,186 @@
+%=======================================================================
+%  Shrivas Shankar -- Resume (WEB EDITION)
+%
+%  This is the public/web copy, kept in the site repo so the linked PDF is
+%  reproducible. It differs from the private master in two places:
+%
+%    HEADER SCRUB (this pass):
+%      - Phone line REMOVED entirely
+%      - Personal gmail REPLACED with the institutional wisc.edu address
+%        (the same one already published on the site's contact line)
+%      - Header block went 5 lines -> 4, so the name's negative offset was
+%        adjusted -3.05 -> -2.05 baselineskip. That is exactly one line, so
+%        the name lands at the identical absolute y and every measurement
+%        below the header is unchanged (5-3.05 == 4-2.05 == 1.95). The
+%        trailing 1.30 baselineskip is deliberately left alone.
+%      - Net effect on the one-page fit: one line of headroom GAINED.
+%
+%    AMFAM UPDATE (2026-09-05, role now started):
+%      - "Incoming Data Engineering Intern" -> "Data Engineering Intern"
+%      - Bullet de-tensed: "Will build CDC pipelines..." -> "CDC pipelines..."
+%        (no work done yet, so a tenseless scope line is honest under a
+%        present-tense title; "Building" would overstate it)
+%      >> MIRROR THESE TWO EDITS INTO THE PRIVATE MASTER, or the copies drift.
+%
+%  Otherwise body copy, spacing, and bullets are identical to the master.
+%
+%  Compile: pdflatex resume.tex   ->  rename output to shrivas-shankar-resume.pdf
+%=======================================================================
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[left=0.50in,right=0.50in,top=0.38in,bottom=0.295in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\linespread{0.951}\selectfont
+
+\titleformat{\section}{\normalfont\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{0.29em}{0.04em}
+
+\newcommand{\arw}{$\rightarrow$}
+\newcommand{\x}{$\times$}
+\newcommand{\mn}{$-$}
+
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill #2\\
+  \textit{#3}\hfill \textit{#4}\vspace{0.04em}}
+
+\newcommand{\srow}[2]{\textbf{#1}\hfill #2\vspace{0.04em}}
+
+\newenvironment{bullets}
+  {\begin{itemize}[leftmargin=1.0em,topsep=0.04em,itemsep=0.115em,parsep=0pt]}
+  {\end{itemize}\vspace{0.08em}}
+
+\newcommand{\gap}{\vspace{0.33em}}
+\newcommand{\secrule}{\vspace{-0.58em}\rule{\textwidth}{0.6pt}\vspace{0.10em}}
+
+\begin{document}
+
+{\raggedleft\small
+Email: \href{mailto:sshankar29@wisc.edu}{sshankar29@wisc.edu}\\
+Portfolio: \href{https://shrivasshankar.github.io}{shrivasshankar.github.io}\\
+GitHub: \href{https://github.com/shrivasshankar}{shrivasshankar}\\
+LinkedIn: \href{https://linkedin.com/in/shrivas1}{shrivas1}\par}
+\vspace{-2.05\baselineskip}
+\centerline{\LARGE\bfseries Shrivas Shankar}
+\vspace{1.30\baselineskip}
+
+\section*{EDUCATION}\secrule
+
+\entry{University of Wisconsin--Madison}{Madison, WI}
+      {B.S.\ Computer Science and Data Science}{Class of 2028}
+\begin{bullets}
+  \item \textbf{Honors:} CAE and URS Scholar.
+        \textbf{Courses:} Operating Systems, Algorithms, Data
+        Structures, Computer Architecture, Databases, Machine Learning, AI.
+\end{bullets}
+
+\section*{EXPERIENCE}\secrule
+
+\entry{University of Wisconsin--Madison}{Madison, WI}
+      {Undergraduate Research Assistant, ADvanced Systems Lab (ADSL)}{May 2026--Present}
+\begin{bullets}
+  \item Built the whole-system energy harness for a \textbf{JouleSort} viability study on
+        \textbf{Apple Silicon} under Prof.\ \textbf{Remzi Arpaci-Dusseau}; showed the prior method
+        multiplied looped-run power by cold-run time, measured the two regimes \textbf{12--32\%}
+        apart by phase, and corrected the
+        result to \textbf{587,752 rec/J} from \textbf{414,911}.
+  \item Measured energy across \textbf{25/47/100 GB}; found \textbf{Low Power Mode} worth
+        \textbf{31\%} and ruled out \textbf{efficiency cores} after tracing three failed attempts to a
+        \textbf{Darwin QoS/IO-policy} interaction.
+\end{bullets}
+
+\gap
+\entry{American Family Insurance}{Madison, WI}
+      {Data Engineering Intern}{September 2026--December 2026}
+\begin{bullets}
+  \item \textbf{CDC pipelines} migrating on-prem \textbf{MySQL/Oracle} to
+        \textbf{Google BigQuery} (Qlik Replicate, Airflow).
+\end{bullets}
+
+\gap
+\entry{NSF ICICLE AI Institute}{Remote, Columbus, OH}
+      {Lead Software Developer (from Intern \arw{} Junior Developer)}
+      {April 2025--August 2026}
+\begin{bullets}
+  \item \textbf{FEAST} is a Python/PostgreSQL geospatial agent-based simulation engine modeling
+        county-scale food-access networks; in production with \textbf{Brown County} and
+        \textbf{Second Harvest}, with interest from \textbf{Sandia National Labs}.
+  \item Cut county preprocessing \textbf{6h 22m \arw{} 31s} (\textbf{730\x{}}) by decoupling point
+        placement from record building; \textbf{FEMA USA Structures} footprints moved household counts
+        from \textbf{+56\% to \mn{}19\%} against Census ACS.
+  \item Wrote the \textbf{performance baseline} that redirected the team's optimization roadmap:
+        compute was \textbf{93\% of runtime} rather than the database, and the default process count
+        cost a measured \textbf{2.7\x{}}.
+  \item Optimized the simulation step to \textbf{1.68s for 88,481 agents} across \textbf{8 processes}
+        via \textbf{STRtree} spatial pre-filtering (\textbf{O(N) \arw{} O(log N)}) and COPY-shaped
+        worker payloads (\textbf{35\%} smaller IPC).
+  \item Led \textbf{two intern developers} through code review, merged \textbf{40 PRs} into dev, and
+        presented the simulation's system design to the PIs and UW Data Science Institute engineers.
+  \item \textbf{First author} on a paper covering FEAST's architecture and evaluation, targeting
+        \textbf{ACM SIGSPATIAL 2027}.
+\end{bullets}
+
+\section*{OPEN SOURCE}\secrule
+
+\srow{PyTorch}{\href{https://github.com/pytorch/pytorch/pull/188473}{PR \#188473}}
+\begin{bullets}
+  \item Added \textbf{complex64} \texttt{linalg.lu\_factor} to the \textbf{MPS} backend by templating
+        the Metal LU kernels over element type, unblocking \textbf{8 linalg operators};
+        \textbf{2.5\x{} faster than CPU} at 1024\x{}1024. \textbf{Merged}, core-maintainer approved. 
+\end{bullets}
+
+\gap
+\srow{llama.cpp (ggml-org)}{\href{https://github.com/ggml-org/llama.cpp/pull/23882}{PR \#23882}}
+\begin{bullets}
+  \item Collapsed \textbf{six hardcoded f32 Metal GPU kernels} (REGLU/GEGLU/SWIGLU) into one
+        \textbf{f16/f32 template} storing in native precision while computing in float for stability;
+        \textbf{merged}, approved by project lead \textbf{ggerganov}.
+\end{bullets}
+
+\gap
+\srow{Apache Arrow}{\href{https://github.com/apache/arrow/pull/50198}{PR \#50198}}
+\begin{bullets}
+  \item Added \textbf{hypot} as a new public compute function in \textbf{C++ and Python}, replacing an
+        \textbf{overflow-prone} workaround.
+\end{bullets}
+
+\section*{PROJECTS}\secrule
+
+\srow{Lattice -- Approximate Nearest Neighbor Search Engine}{\href{https://github.com/shrivasshankar/Lattice}{github.com/shrivasshankar/Lattice}}\\
+\textit{C++17 $\mid$ CMake $\mid$ Docker $\mid$ GitHub Actions}
+\begin{bullets}
+  \item Hand-built an \textbf{HNSW} vector-search index from scratch with a
+        \textbf{concurrent build}: parallel inserts via striped per-node locking,
+        \textbf{verified race-free under ThreadSanitizer}; parallel build scales
+        \textbf{11.4\x{}} across 14 threads.
+  \item Benchmarked against \textbf{Meta's FAISS} on identical vectors/queries: matched recall within
+        \textbf{1--2 points} at equal ef on \textbf{SIFT1M} (95.6--99.4\% \textbf{recall@10});
+        FAISS leads on peak recall and latency.
+\end{bullets}
+
+\gap
+\srow{Spruce -- LSM-Tree Storage Engine}{\href{https://github.com/shrivasshankar/Spruce}{github.com/shrivasshankar/Spruce}}\\
+\textit{C++20 $\mid$ CMake $\mid$ STL-only}
+\begin{bullets}
+  \item Built a from-scratch \textbf{LSM-tree storage engine}: WAL durability, MemTable, block
+        \textbf{SSTables with Bloom filters}, tiered compaction, \textbf{crash-consistent recovery}, and \textbf{Vertiorizon (SIGMOD 2025)} as the
+        native growth policy; read amp \textbf{3.4\x{} vs 7.6\x{}/4.4\x{}} against tiering baselines.
+\end{bullets}
+
+\section*{SKILLS}\secrule
+
+\begin{bullets}
+  \item \textbf{Languages:} C++, Python, C, Java, SQL, JavaScript, TypeScript.
+  \item \textbf{Frameworks \& Tools:} React, CMake, Linux, Git, Docker, PyTorch, FastAPI,
+        PostgreSQL, Kubernetes, REST APIs.
+\end{bullets}
+
+\end{document}
