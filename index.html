@@ -210,13 +210,12 @@ footer .links { margin-top: 14px; }
     <p class="subtitle">Computer Science &amp; Data Science, UW&ndash;Madison &middot; Class of 2028</p>
     <p class="summary">
       I work on systems &mdash; storage engines, vector search, and the performance of
-      large simulations. I have merged code into PyTorch, llama.cpp, and Apache Arrow,
-      and I do storage and energy research in the ADvanced Systems Lab under
+      large simulations. I have merged code into PyTorch, llama.cpp, Apache Arrow,
+      and Apache DataFusion, and I do storage and energy research in the ADvanced Systems Lab under
       Remzi Arpaci-Dusseau.
       <span class="aside">Outside of that: the Bucks, chess, and the gym.</span>
     </p>
     <nav class="links">
-      <a href="shrivas-shankar-resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       <a href="https://github.com/shrivasshankar">GitHub</a>
       <a href="https://www.linkedin.com/in/shrivas1">LinkedIn</a>
       <a href="mailto:sshankar29@wisc.edu">sshankar29@wisc.edu</a>
@@ -253,7 +252,7 @@ footer .links { margin-top: 14px; }
         <span class="item-date">Sept 2026 &ndash; Dec 2026</span>
       </div>
       <div class="item-sub">American Family Insurance &middot; Madison, WI</div>
-      <p class="note">Change-data-capture pipelines migrating on-prem MySQL and Oracle to Google BigQuery.</p>
+      <p class="note">Migrated on-prem MySQL and Oracle databases to Google BigQuery with change-data-capture pipelines (Qlik Replicate, Airflow). Reconciled third-party and internal claims data with claim-level BigQuery SQL, explaining the differences.</p>
     </div>
 
     <div class="item">
@@ -262,7 +261,7 @@ footer .links { margin-top: 14px; }
         <span class="item-date">May 2026 &ndash; Present</span>
       </div>
       <div class="item-sub">University of Wisconsin&ndash;Madison &middot; Madison, WI</div>
-      <p class="note">Whole-system energy measurement for a JouleSort viability study on Apple Silicon, under Professor Remzi Arpaci-Dusseau.</p>
+      <p class="note">Whole-system energy measurement for a JouleSort viability study on Apple Silicon, under Professor Remzi Arpaci-Dusseau. Built a multithreaded C++ external merge sort that sorts 47 GB in 48.5s, 5.9&times; faster than GNU sort, and an energy harness that found two measurement errors in the prior method (corrected efficiency 42% higher).</p>
     </div>
 
     <div class="item">
@@ -271,7 +270,7 @@ footer .links { margin-top: 14px; }
         <span class="item-date">Apr 2025 &ndash; Aug 2026</span>
       </div>
       <div class="item-sub">NSF ICICLE AI Institute &middot; Remote &mdash; Columbus, OH &middot; Intern &rarr; Junior &rarr; Lead</div>
-      <p class="note">Led development of FEAST, a Python/PostgreSQL geospatial simulation engine modelling county-scale food access, in production with Brown County and Second Harvest. First author on a paper targeting ACM SIGSPATIAL 2027.</p>
+      <p class="note">Led development of FEAST, a Python/PostgreSQL geospatial simulation engine modelling county-scale food access, in production with Brown County and Second Harvest. Cut county preprocessing from 6 hours 22 minutes to 31 seconds and showed that compute, not the database, was 93% of runtime. First author on a paper targeting ACM SIGSPATIAL 2027.</p>
       <div class="item-links">
         <a href="https://foodaccesssimulator.org/">foodaccesssimulator.org</a>
       </div>
@@ -304,8 +303,8 @@ footer .links { margin-top: 14px; }
       <div class="item-sub">PR #188473 &middot; MPS backend</div>
       <p class="note">
         Added complex64 <code>linalg.lu_factor</code> to the MPS backend by templating the
-        Metal LU kernels over element type, unblocking 8 linalg operators. 2.5&times; faster
-        than CPU at 1024&times;1024. Core-maintainer approved.
+        Metal LU kernels over element type, unblocking 8 linalg operators. Up to 4.4&times;
+        faster than CPU at 2048&times;2048.
       </p>
       <div class="item-links">
         <a href="https://github.com/pytorch/pytorch/pull/188473">View PR</a>
@@ -325,6 +324,23 @@ footer .links { margin-top: 14px; }
       </p>
       <div class="item-links">
         <a href="https://github.com/ggml-org/llama.cpp/pull/23882">View PR</a>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">Apache DataFusion</span>
+        <span class="item-date">Merged</span>
+      </div>
+      <div class="item-sub">PR #27148 &middot; Query optimizer</div>
+      <p class="note">
+        Extended interval analysis to Decimal columns in Rust, cutting a TPC-H row-estimate
+        error from about 10&times; to under 3%. Release testing then found a TPC-H Q18
+        regression (7 s to 233 s); I traced the cause to filters on columns without min/max
+        statistics being estimated at 100% of rows, and re-landed the change with a fix.
+      </p>
+      <div class="item-links">
+        <a href="https://github.com/apache/datafusion/pull/27148">View PR</a>
       </div>
     </div>
 
@@ -418,7 +434,6 @@ footer .links { margin-top: 14px; }
       I am usually quickest to reply there.
     </p>
     <nav class="links">
-      <a href="shrivas-shankar-resume.pdf" target="_blank" rel="noopener">Résumé</a>
       <a href="https://github.com/shrivasshankar">GitHub</a>
       <a href="https://www.linkedin.com/in/shrivas1">LinkedIn</a>
     </nav>
